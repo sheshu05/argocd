@@ -1,0 +1,6 @@
+{
+  "tenantName": "tenant-acme",
+  "cluster": "arn:aws:eks:ap-southeast-2:103670581075:cluster/spoke-dataplane",
+  "tier": "basic",
+  "namespace": "tenant-acme"
+}

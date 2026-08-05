@@ -8,20 +8,20 @@ spec:
   - git:
       repoURL: https://github.com/sheshu05/argocd.git
       revision: HEAD
-      directories:
-      - path: tenants/*
+      files:
+      - path: tenants/*/config.json
   template:
     metadata:
-      name: '{{path.basename}}'
+      name: '{{tenantName}}'
     spec:
       project: default
       source:
         repoURL: https://github.com/sheshu05/argocd.git
         targetRevision: HEAD
-        path: '{{path}}'
+        path: 'tenants/{{tenantName}}'
       destination:
-        server: arn:aws:eks:ap-southeast-2:103670581075:cluster/Argocd
-        namespace: '{{path.basename}}'
+        server: '{{cluster}}'
+        namespace: '{{namespace}}'
       syncPolicy:
         automated:
           prune: true
