@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: game-app
+  namespace: tenant-acme
+  labels:
+    app: game
+    tenant: acme
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: game
+      tenant: acme
+  template:
+    metadata:
+      labels:
+        app: game
+        tenant: acme
+    spec:
+      containers:
+      - name: game
+        image: nginx:1.27
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 200m
+            memory: 256Mi

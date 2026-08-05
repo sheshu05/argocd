@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: game-app
+  namespace: tenant-globex
+  labels:
+    app: game
+    tenant: globex
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: game
+      tenant: globex
+  template:
+    metadata:
+      labels:
+        app: game
+        tenant: globex
+    spec:
+      containers:
+      - name: game
+        image: nginx:1.27
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi

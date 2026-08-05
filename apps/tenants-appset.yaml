@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: tenants
+  namespace: argocd
+spec:
+  generators:
+  - git:
+      repoURL: https://github.com/sheshu05/argocd.git
+      revision: HEAD
+      directories:
+      - path: tenants/*
+  template:
+    metadata:
+      name: '{{path.basename}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/sheshu05/argocd.git
+        targetRevision: HEAD
+        path: '{{path}}'
+      destination:
+        server: arn:aws:eks:ap-southeast-2:103670581075:cluster/Argocd
+        namespace: '{{path.basename}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+        - CreateNamespace=true
